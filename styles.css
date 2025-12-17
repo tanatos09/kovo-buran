@@ -1,0 +1,477 @@
+/* Globální styly */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Správné výpočty rozměrů */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4; /* Světlé pozadí */
+}
+
+/* Kontejner */
+.container {
+    width: 90%; /* Šířka s přizpůsobením obrazovce */
+    max-width: 1200px; /* Maximální šířka */
+    margin: 0 auto; /* Vycentrování obsahu */
+}
+
+/* Hlavička (header) */
+header {
+    background: #333; /* Tmavě šedé pozadí */
+    color: #fff; /* Bílý text */
+    padding: 1em 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo h1 {
+    font-size: 1.8em;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+}
+
+header nav ul li {
+    margin: 0 15px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: background 0.3s;
+}
+
+header nav ul li a:hover {
+    background: #b35202; /* Zvýraznění při hoveru */
+    border-radius: 5px;
+}
+
+/* Hero sekce */
+.hero {
+    background: url('background.png') no-repeat center center / cover;
+    color: #fff; /* Světlý text kvůli kontrastu */
+    height: 100vh; /* Výška přes celou obrazovku */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero div {
+    background-color: rgba(0, 0, 0, 0.5); /* Poloprůhledná černá = tmavý overlay */
+    padding: 20px;
+    border-radius: 10px; /* Zaoblené rohy pro moderní vzhled */
+    display: inline-block; /* Omezí šířku na velikost obsahu textu */
+}
+
+.hero h2 {
+    font-size: 2.5em;
+    margin-bottom: 0.5em;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 1em;
+}
+
+.hero .btn {
+    padding: 0.7em 1.5em;
+    font-size: 1.2em;
+    background: #da6301; /* Barva tlačítka */
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.hero .btn:hover {
+    background: #d62839; /* Zvýraznění při najetí */
+}
+
+/* Sekce Služby */
+section#sluzby {
+    padding: 4em 2em;
+    background: #fff; /* Bílé pozadí */
+    text-align: center;
+}
+
+section#sluzby h2 {
+    font-size: 2em;
+    margin-bottom: 1em;
+}
+
+.services {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.service {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    padding: 20px;
+    flex: 1 1 calc(33% - 20px); /* Tři sloupce vedle sebe, flexibilní šířka */
+    border-radius: 5px;
+    transition: transform 0.3s;
+}
+
+.service h3 {
+    margin-bottom: 0.5em;
+}
+
+.service:hover {
+    transform: scale(1.05); /* Zvýraznění při hoveru */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Jemný stín při najetí */
+}
+
+.service a {
+    display: block;
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit; /* Zachová barvu textu */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.service a:hover {
+    transform: scale(1.05); /* Zvýraznění boxu při hoveru */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background-color: #fff;
+}
+
+/* Kontakt sekce */
+#kontakt {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 4em 2em;
+}
+
+#kontakt h2 {
+    font-size: 2em;
+    margin-bottom: 0.5em;
+}
+
+#kontakt p {
+    font-size: 1.2em;
+    margin-bottom: 1em;
+}
+
+#kontakt .btn {
+    padding: 10px 20px;
+    font-size: 1.1em;
+    background: #da6301;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+#kontakt .btn:hover {
+    background: #d62839; /* Zvýraznění tlačítka při hoveru */
+}
+
+/* Patička (footer) */
+footer {
+    background: #222;
+    color: #bbb;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Responzivita */
+@media (max-width: 1024px) {
+    .hero h2 {
+        font-size: 2em;
+    }
+
+    .hero p {
+        font-size: 1em;
+    }
+
+    .services {
+        gap: 1em; /* Menší mezery mezi službami */
+    }
+}
+
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column; /* Navigace vertikálně */
+    }
+
+    header nav ul {
+        flex-direction: column; /* Menu pod sebou */
+    }
+
+    header nav ul li {
+        margin: 10px 0;
+    }
+
+    .hero h2 {
+        font-size: 1.8em;
+    }
+
+    .hero p {
+        font-size: 0.9em;
+    }
+
+    .services .service {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 95%; /* Menší šířka na telefonech */
+    }
+
+    .hero {
+        height: auto; /* Hero sekce přizpůsobena obsahu */
+        padding: 40px 20px; /* Odsazení okolo textu */
+    }
+
+    .hero h2 {
+        font-size: 1.6em;
+    }
+
+    .hero p {
+        font-size: 0.8em;
+    }
+
+    #kontakt h2 {
+        font-size: 1.5em;
+    }
+
+    footer {
+        padding: 10px;
+        font-size: 0.75em;
+    }
+}
+/* Menu toggle (hamburgerové tlačítko) */
+.menu-toggle {
+    display: none; /* Skryjeme na větších zařízeních */
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #fff;
+    position: absolute;
+    right: 10px;
+    top: 1px;
+    z-index: 1001;
+}
+
+.menu-toggle::before {
+    content: "☰"; /* Symbol pro hamburger menu */
+}
+
+.menu-toggle.active::before {
+    content: "×"; /* Změní symbol na křížek pro zavření menu */
+}
+
+/* Navigační menu */
+.nav-menu {
+    display: flex;
+    gap: 20px; /* Mezera mezi položkami */
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-menu ul li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: background 0.3s;
+}
+
+.nav-menu ul li a:hover {
+    background: #b35202; /* Zvýraznění na hover */
+    border-radius: 5px;
+}
+
+/* Skryté menu pro malé obrazovky */
+.nav-menu-hidden {
+    display: none; /* Skryjeme defaultní menu na telefonech */
+    flex-direction: column; /* Menu vertikální při rozbalení */
+    background: #333; /* Stejná barva jako hlavička */
+    padding: 1em;
+    position: absolute;
+    top: 100%; /* Umístění pod hlavičkou */
+    right: 0;
+    width: 100%;
+}
+
+.nav-menu-hidden ul {
+    flex-direction: column;
+}
+
+.nav-menu-hidden ul li a {
+    padding: 10px 15px;
+    color: #fff;
+}
+
+/* Responzivita pro rolovací menu */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Zobrazíme hamburger ikonu na telefonech */
+    }
+
+    .nav-menu {
+        display: none; /* Skrýváme klasické menu */
+    }
+
+    .nav-menu.nav-menu-hidden {
+        display: flex; /* Zobrazí se rozbalené menu */
+    }
+}
+
+/* Skrytí loga a navigace na menších zařízeních */
+@media (max-width: 768px) {
+    .logo {
+        display: none; /* Skryje název "Kovo Buráň" */
+    }
+
+    nav {
+        display: none; /* Skryje celou navigaci */
+    }
+
+    .menu-toggle {
+        display: block; /* Zviditelní pouze tlačítko pro hamburger menu */
+    }
+}
+
+/* Normální menu na větších obrazovkách */
+@media (min-width: 769px) {
+    .menu-toggle {
+        display: none; /* Hamburgerové menu nebude na desktopech viditelné */
+    }
+}
+
+/* Nastavení kontejneru */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Kontakt Sekce */
+#kontakt {
+    padding: 4em 2em;
+    background-color: #f9f9f9; /* Světlé pozadí */
+    text-align: center;
+}
+
+#kontakt h2 {
+    font-size: 2.5em;
+    margin-bottom: 1em;
+    color: #333;
+}
+
+#kontakt h3 {
+    font-size: 1.8em;
+    margin-bottom: 0.5em;
+    color: #666;
+}
+
+/* Map Container */
+.map-container {
+    margin: 20px 0;
+}
+
+iframe {
+    width: 100%; /* Responzivní šířka mapy */
+    max-width: 600px; /* Maximální šířka mapy */
+    height: 350px;
+    border: 0;
+    margin: 0 auto;
+    display: block; /* Centrovaná mapa */
+}
+
+/* Kontaktní detaily */
+.contact-details {
+    margin-top: 20px;
+    font-size: 1em;
+    color: #333;
+}
+
+.contact-details p {
+    margin: 5px 0;
+}
+
+.contact-details a {
+    color: #0066CC; /* Modrý odkaz */
+    text-decoration: none;
+}
+
+.contact-details a:hover {
+    color: #004C99; /* Tmavší modrá při hoveru */
+}
+
+/* Fotogalerie */
+#galerie {
+    padding: 4em 2em;
+    text-align: center;
+}
+
+#galerie h2 {
+    font-size: 2.5em;
+    margin-bottom: 1em;
+    color: #444;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Mezera mezi obrázky */
+    justify-content: center;
+}
+
+.gallery a {
+    display: inline-block;
+    width: calc(25% - 15px); /* Každý obrázek zabere 25 % šířky v mřížce */
+    max-width: 250px; /* Maximální šířka obrázku */
+    cursor: pointer;
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px; /* Zaoblené rohy obrázků */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1); /* Zvýraznění při hoveru */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotogalerie - Kovo Buráň</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Kovo Buráň</h1>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle navigation"></button>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html">Úvod</a></li>
+                    <li><a href="sluzby.html">Služby</a></li>
+                    <li><a href="fotografie.html">Fotografie</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="galerie">
+        <div class="container">
+            <h2>Fotogalerie</h2>
+            <div class="gallery">
+                <!-- Dynamický výpis obrázků -->
+                <script>
+                    const gallery = document.querySelector('.gallery'); // Vybere galerii
+                    for (let i = 1; i <= 20; i++) {
+                        gallery.innerHTML += `
+                            <a data-fancybox="gallery" href="images/img${i}.jpg">
+                                <img src="images/img${i}.jpg" alt="Fotografie ${i}">
+                            </a>`;
+                    }
+                </script>
+            </div>
+        </div>
+    </section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Kovo Buráň. Všechna práva vyhrazena.</p>
+    </div>
+</footer>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css">
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
